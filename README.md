@@ -10,8 +10,8 @@ This folder holds `lib/`, `test/`, `tool/`, `env/` and `pubspec.yaml`. The platf
 folders (`android/`, `ios/`) come from Flutter:
 
 ```bash
-flutter create --org kz.kbtu --project-name watchlog --platforms=android,ios .
-git status        # if flutter create changed lib/main.dart or test/, restore ours
+flutter create --org kz.kbtu.zhibek --project-name watchlog --platforms=android,ios .
+git status        
 rm -f test/widget_test.dart
 flutter pub get
 ```
@@ -19,8 +19,8 @@ flutter pub get
 ## Run
 
 ```bash
-flutter run --dart-define=USE_FAKES=true            # no network (the defence)
-flutter run --dart-define-from-file=env/prod.json   # real APIs
+flutter run --dart-define=USE_FAKES=true            
+flutter run --dart-define-from-file=env/prod.json   
 ```
 
 Fake login: `demo` / `demo1234`.
@@ -30,7 +30,7 @@ Fake login: `demo` / `demo1234`.
 ```bash
 flutter analyze
 dart format .
-bash tool/check_layers.sh      # prints nothing when the layers are respected
+bash tool/check_layers.sh     
 flutter test
 ```
 

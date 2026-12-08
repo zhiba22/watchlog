@@ -1,13 +1,12 @@
 # PROPOSAL: WatchLog
 
-**Author:** Zhibek Serikzhan (solo project, approved by the instructor — date: ____)
-**Relationship to Lab 2:** by agreement with the instructor (date: ____), Lab 2 and the Final are one codebase. Lab 2 (R1–R45) is the preparation stage; the Final extends it to F1–F18.
+**Author:** Zhibek Serikzhan (solo project)
 
 ## 1. The user and the sentence
 
 A student who watches several TV series at once keeps one list of what they plan to watch, are watching and have finished, with progress and a rating for each, and finds new shows through search.
 
-## 2. Features (each a folder under `lib/features/`, owner: Zhibek)
+## 2. Features (each a folder under `lib/features/`)
 
 | Feature | What it covers |
 |---|---|
@@ -15,7 +14,7 @@ A student who watches several TV series at once keeps one list of what they plan
 | `watchlist` | The user's own collection, full CRUD: add from a show, edit progress, rate, delete |
 | `account` | Login / token, settings (dark mode, default status filter), profile photo, sign out |
 
-## 3. Screens (8)
+## 3. Screens
 
 1. **Login** — validation, disabled button in flight, server error shown
 2. **Shows list** — search + paged list, grid at 600 px; loading · error with Retry · empty · data; stale banner offline

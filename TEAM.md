@@ -1,7 +1,6 @@
 # TEAM
 
-Solo project: Zhibek Serikzhan works alone, with the instructor's permission (date: ____).
-Lab 2 and the Final are the same codebase (see PROPOSAL.md).
+Solo project: Zhibek Serikzhan works alone
 
 ## Backend
 
@@ -24,7 +23,7 @@ Lab 2 and the Final are the same codebase (see PROPOSAL.md).
 
 ## Workflow
 
-Branches `feature/<name>`, a pull request for every change, merged by Zhibek after a
+Branches `feature/<name>`, a pull request for every change, merged by me after a
 self-review. All commits are made under her own name and email; messages name the change.
 
 ## Contributions
@@ -33,6 +32,6 @@ Paste the output of `git shortlog -sn` on the day of the defence.
 
 ## Decisions
 
-1. Fake-first: every repository has a Fake... and the app runs with `USE_FAKES=true`. (Zhibek)
-2. The token is added to requests only by ApiClient, and only for the host that owns it. (Zhibek)
-3. A show can be on the watchlist only once; the rule lives in WatchlistNotifier. (Zhibek)
+1. Fake-first: every repository has a Fake... and the app runs with `USE_FAKES=true`
+2. The token is added to requests only by ApiClient, and only for the host that owns it
+3. A show can be on the watchlist only once; the rule lives in WatchlistNotifier. 
