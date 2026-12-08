@@ -1,0 +1,5 @@
+{
+  "ENV": "prod",
+  "MOCK_HOST": "YOUR-PROJECT-ID.mockapi.io",
+  "MOCK_BASE_PATH": "/api/v1"
+}
