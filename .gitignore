@@ -1,0 +1,16 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Signing (R40): never commit these
+key.properties
+*.jks
+*.keystore
+
+# Symbols are archived per version outside git history
+symbols/
