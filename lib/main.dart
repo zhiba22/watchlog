@@ -16,6 +16,9 @@ import 'package:watchlog/features/shows/data/file_shows_cache.dart';
 import 'package:watchlog/features/shows/data/http_shows_repository.dart';
 import 'package:watchlog/features/shows/data/shows_repository.dart';
 import 'package:watchlog/features/shows/state/shows_notifier.dart';
+import 'package:watchlog/features/stats/data/stats_repository.dart';
+import 'package:watchlog/features/stats/data/watchlist_stats_repository.dart';
+import 'package:watchlog/features/stats/state/stats_notifier.dart';
 import 'package:watchlog/features/watchlist/data/fake_watchlist_repository.dart';
 import 'package:watchlog/features/watchlist/data/http_watchlist_repository.dart';
 import 'package:watchlog/features/watchlist/data/watchlist_repository.dart';
@@ -51,7 +54,18 @@ Future<void> main() async {
     auth = HttpAuthRepository(ApiClient.standard(host: Env.authHost), store);
   }
 
-  runApp(WatchLogApp(shows: shows, watchlist: watchlist, auth: auth));
+  // Statistics have no server of their own: they are computed from the
+  // watchlist, real or fake, so this line is the same in both modes.
+  final StatsRepository stats = WatchlistStatsRepository(watchlist);
+
+  runApp(
+    WatchLogApp(
+      shows: shows,
+      watchlist: watchlist,
+      stats: stats,
+      auth: auth,
+    ),
+  );
 }
 
 /// Skeleton app: wires the repositories into the notifiers and shows the state
@@ -60,12 +74,14 @@ class WatchLogApp extends StatelessWidget {
   const WatchLogApp({
     required this.shows,
     required this.watchlist,
+    required this.stats,
     required this.auth,
     super.key,
   });
 
   final ShowsRepository shows;
   final WatchlistRepository watchlist;
+  final StatsRepository stats;
   final AuthRepository auth;
 
   @override
@@ -83,6 +99,13 @@ class WatchLogApp extends StatelessWidget {
         ChangeNotifierProvider<WatchlistNotifier>(
           create: (_) {
             final notifier = WatchlistNotifier(watchlist);
+            unawaited(notifier.load());
+            return notifier;
+          },
+        ),
+        ChangeNotifierProvider<StatsNotifier>(
+          create: (_) {
+            final notifier = StatsNotifier(stats);
             unawaited(notifier.load());
             return notifier;
           },
