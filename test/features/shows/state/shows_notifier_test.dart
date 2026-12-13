@@ -9,8 +9,7 @@ import 'package:watchlog/features/shows/data/shows_repository.dart';
 import 'package:watchlog/features/shows/models/show.dart';
 import 'package:watchlog/features/shows/state/shows_notifier.dart';
 
-/// A repository whose answers the test completes by hand, to control the order
-/// in which they arrive.
+
 class _ScriptedRepository implements ShowsRepository {
   final Map<int, Completer<ShowsPage>> pages = {};
   final Map<String, Completer<ShowsPage>> searches = {};

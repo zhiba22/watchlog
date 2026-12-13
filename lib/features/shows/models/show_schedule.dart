@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:watchlog/core/api/json.dart';
 
-/// Nested object `schedule` of a TVMaze show: air time and weekdays.
 @immutable
 class ShowSchedule {
   const ShowSchedule({this.time = '', this.days = const []});

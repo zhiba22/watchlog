@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:watchlog/core/api/json.dart';
 
-/// Nested object `network` of a TVMaze show. It is null for web-only shows.
 @immutable
 class ShowNetwork {
   const ShowNetwork({required this.name, this.countryName});

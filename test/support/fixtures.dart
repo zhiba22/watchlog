@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-/// A TVMaze-shaped show with every nested object filled in.
 Map<String, Object?> showJson(int id, {String? name}) => {
       'id': id,
       'name': name ?? 'Show $id',
@@ -26,8 +25,6 @@ Map<String, Object?> showJson(int id, {String? name}) => {
       'summary': '<p>Summary $id</p>',
     };
 
-/// A MockAPI-shaped entry. `rating` is an int on purpose: numbers are read as
-/// `num` and converted.
 Map<String, Object?> entryJson({
   String id = '1',
   int showId = 1,

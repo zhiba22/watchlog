@@ -7,12 +7,6 @@ import 'package:watchlog/features/shows/data/cached_shows.dart';
 import 'package:watchlog/features/shows/data/shows_cache.dart';
 import 'package:watchlog/features/shows/models/show.dart';
 
-/// [ShowsCache] in a JSON file. Pass the directory from
-/// `getApplicationDocumentsDirectory()`: a cache the user relies on offline
-/// must not live in the temporary directory (R30, R32).
-///
-/// The file holds `{"savedAt": "<UTC ISO time>", "shows": [...]}`, so the age
-/// of the cache can be shown later.
 class FileShowsCache implements ShowsCache {
   FileShowsCache(Directory directory, {DateTime Function()? clock})
       : _file = File('${directory.path}/$fileName'),

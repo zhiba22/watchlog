@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:watchlog/core/api/json.dart';
 
-/// Nested object `rating` of a TVMaze show. `average` is null for new shows.
 @immutable
 class ShowRating {
   const ShowRating({this.average});

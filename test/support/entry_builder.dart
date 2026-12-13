@@ -3,8 +3,6 @@ import 'package:watchlog/features/watchlist/models/watch_status.dart';
 
 int _nextShowId = 1;
 
-/// A watchlist entry with only the fields a test cares about; every call gets a
-/// new show id.
 WatchEntry buildEntry(
   WatchStatus status, {
   int watched = 0,

@@ -1,7 +1,6 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:watchlog/core/storage/secure_store.dart';
 
-/// [SecureStore] backed by the platform keystore (Android Keystore / iOS Keychain).
 class FlutterSecureStore implements SecureStore {
   FlutterSecureStore([FlutterSecureStorage? storage])
       : _storage = storage ?? const FlutterSecureStorage();

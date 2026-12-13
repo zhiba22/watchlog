@@ -17,6 +17,7 @@ Solo project: Zhibek Serikzhan works alone
 | lib/features/shows | Zhibek | self-review checklist in each PR |
 | lib/features/watchlist | Zhibek | self-review |
 | lib/features/account | Zhibek | self-review |
+| lib/feature/stats | Zhibek | self-review |
 | lib/core/api, lib/core/storage | Zhibek | self-review |
 | test/ | Zhibek | self-review |
 | release (keystore, signing, GitHub Releases) | Zhibek | self-review |

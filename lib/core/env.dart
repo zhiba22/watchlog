@@ -1,9 +1,7 @@
-/// The only file that reads `--dart-define` values (R41).
 abstract final class Env {
-  /// `dev` by default, `prod` from env/prod.json.
   static const String name = String.fromEnvironment('ENV', defaultValue: 'dev');
 
-  /// `--dart-define=USE_FAKES=true` runs the whole app without a network.
+  /// `--dart-define=USE_FAKES=true` 
   static const bool useFakes = bool.fromEnvironment('USE_FAKES');
 
   static const String tvmazeHost = String.fromEnvironment(

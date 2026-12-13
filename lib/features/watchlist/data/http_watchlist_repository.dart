@@ -4,10 +4,6 @@ import 'package:watchlog/core/api/json.dart';
 import 'package:watchlog/features/watchlist/data/watchlist_repository.dart';
 import 'package:watchlog/features/watchlist/models/watch_entry.dart';
 
-/// [WatchlistRepository] over the `entries` resource of the mock backend
-/// (MockAPI.io or a local Mockoon). The base URL is in TEAM.md.
-///
-/// Expected answers: GET 200, POST 201, PUT 200, DELETE 200 or 204.
 class HttpWatchlistRepository implements WatchlistRepository {
   HttpWatchlistRepository(this._api);
 
