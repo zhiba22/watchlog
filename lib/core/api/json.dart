@@ -1,9 +1,4 @@
-/// Small readers for decoded JSON (R14).
-///
-/// Every reader names the field in its error. Repositories catch the
-/// [FormatException] and turn it into a BadResponseException that says which
-/// resource and which field were wrong (R15). Nothing here uses `!` or a raw
-/// `as` cast.
+
 abstract final class Json {
   static Map<String, Object?> asMap(Object? value, String what) {
     if (value is Map<String, Object?>) return value;
@@ -28,7 +23,6 @@ abstract final class Json {
     throw _wrong(key, 'a string', value);
   }
 
-  /// MockAPI sends ids as strings ("7"); other servers send numbers.
   static String? idOrNull(Map<String, Object?> map, String key) {
     final value = map[key];
     if (value == null) return null;
@@ -37,7 +31,6 @@ abstract final class Json {
     throw _wrong(key, 'a string or a number', value);
   }
 
-  /// A number is read as `num` and converted, so `8` and `8.0` both work.
   static int integer(Map<String, Object?> map, String key) {
     final value = map[key];
     if (value is num) return value.toInt();
@@ -74,7 +67,6 @@ abstract final class Json {
     return value;
   }
 
-  /// A missing or null list is an empty list.
   static List<String> stringList(Map<String, Object?> map, String key) {
     final value = map[key];
     if (value == null) return const [];

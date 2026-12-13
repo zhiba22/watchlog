@@ -8,11 +8,6 @@ import 'package:http/http.dart' as http;
 import 'package:watchlog/core/api/api_exception.dart';
 import 'package:watchlog/core/storage/secure_store.dart';
 
-/// The only place that talks HTTP (R5, R10).
-///
-/// One instance per host. Only an instance that is given a [SecureStore] sends
-/// the `Authorization: Bearer` header, so a token is never sent to a host that
-/// did not issue it (R9).
 class ApiClient {
   ApiClient(
     http.Client client, {
@@ -25,8 +20,7 @@ class ApiClient {
         _store = store,
         _onUnauthorized = onUnauthorized;
 
-  /// Creates a client with its own `http.Client`, so `main.dart` does not have
-  /// to import `package:http`.
+
   ApiClient.standard({
     required String host,
     String basePath = '',
@@ -40,7 +34,6 @@ class ApiClient {
           onUnauthorized: onUnauthorized,
         );
 
-  /// The timeout lives in this one place.
   static const Duration defaultTimeout = Duration(seconds: 10);
 
   final String host;
@@ -136,8 +129,6 @@ class ApiClient {
     }
   }
 
-  /// Debug only (R11): method, path, status and time. Never the token, never
-  /// the body.
   void _log(String method, Uri uri, String outcome, Stopwatch stopwatch) {
     if (!kDebugMode) return;
     developer.log(

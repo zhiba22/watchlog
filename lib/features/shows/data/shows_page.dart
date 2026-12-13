@@ -1,10 +1,6 @@
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:watchlog/features/shows/models/show.dart';
 
-/// One answer of the shows repository.
-///
-/// [fromCache] is true when the network was unreachable and the last good list
-/// was returned instead; the screen shows the stale banner only then (R30).
 @immutable
 class ShowsPage {
   const ShowsPage({

@@ -3,9 +3,7 @@ import 'package:watchlog/features/watchlist/data/watchlist_repository.dart';
 import 'package:watchlog/features/watchlist/models/watch_entry.dart';
 import 'package:watchlog/features/watchlist/models/watch_status.dart';
 
-/// In-memory [WatchlistRepository] for `USE_FAKES=true` and for tests (R7).
-/// It behaves like the server: new ids, 404 for a missing entry. Set [failure]
-/// to make every call throw it.
+
 class FakeWatchlistRepository implements WatchlistRepository {
   FakeWatchlistRepository({
     List<WatchEntry>? seed,
@@ -76,7 +74,6 @@ class FakeWatchlistRepository implements WatchlistRepository {
     if (error != null) throw error;
   }
 
-  /// Three entries about shows 1, 2 and 3 of FakeShowsRepository.
   static List<WatchEntry> _defaultSeed() => [
         WatchEntry(
           id: 'e1',

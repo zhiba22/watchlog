@@ -5,10 +5,7 @@ import 'package:watchlog/features/shows/models/show.dart';
 import 'package:watchlog/features/shows/models/show_network.dart';
 import 'package:watchlog/features/shows/models/show_rating.dart';
 
-/// Deterministic [ShowsRepository] for `USE_FAKES=true` and for tests (R7).
-///
-/// Set [failure] to make every call throw it, and [stale] to answer as if the
-/// data came from the cache.
+
 class FakeShowsRepository implements ShowsRepository {
   FakeShowsRepository({
     this.pageSize = 10,

@@ -5,11 +5,6 @@ import 'package:watchlog/features/shows/models/show_network.dart';
 import 'package:watchlog/features/shows/models/show_rating.dart';
 import 'package:watchlog/features/shows/models/show_schedule.dart';
 
-/// A TV show from the TVMaze catalogue (read-only).
-///
-/// Nested objects: `rating`, `schedule`, `network`, `image`, each parsed by its
-/// own `fromJson`. Nullable in the JSON, so `T?` here: `premiered`, `network`,
-/// `image`, `officialSite`, `summary`.
 @immutable
 class Show {
   const Show({
@@ -61,13 +56,10 @@ class Show {
   final ShowImage? image;
   final String? officialSite;
 
-  /// HTML as TVMaze sends it. Show [plainSummary] on screen.
   final String? summary;
 
-  /// The year the show premiered, or null when TVMaze does not know it.
   int? get premiereYear => premiered?.year;
 
-  /// [summary] without HTML tags, computed here and not in `build` (R16).
   String get plainSummary {
     final raw = summary;
     if (raw == null) return '';
@@ -94,8 +86,6 @@ class Show {
         'summary': summary,
       };
 
-  /// A nullable field cannot be reset to null with this copyWith. The catalogue
-  /// is read-only, so the app never needs to.
   Show copyWith({
     int? id,
     String? name,

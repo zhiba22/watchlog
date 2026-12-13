@@ -2,9 +2,6 @@ import 'package:flutter/foundation.dart' show ValueGetter, immutable;
 import 'package:watchlog/core/api/json.dart';
 import 'package:watchlog/features/watchlist/models/watch_status.dart';
 
-/// One item of the user's collection, stored on the CRUD backend (10 fields).
-///
-/// [id] is null until the server has created the entry.
 @immutable
 class WatchEntry {
   const WatchEntry({
@@ -51,10 +48,8 @@ class WatchEntry {
   final String platform;
   final DateTime startedAt;
 
-  /// True until the server has given the entry an id.
   bool get isNew => id == null;
 
-  /// How far the user is, from 0.0 to 1.0, or null when the total is unknown.
   double? get progress {
     final total = totalEpisodes;
     if (total == null || total <= 0) return null;
@@ -67,7 +62,6 @@ class WatchEntry {
     return total != null && total > 0 && episodesWatched >= total;
   }
 
-  /// `id` is left out of the body of a new entry: the server assigns it.
   Map<String, Object?> toJson() => {
         if (id != null) 'id': id,
         'showId': showId,
@@ -81,8 +75,6 @@ class WatchEntry {
         'startedAt': startedAt.toIso8601String(),
       };
 
-  /// The three nullable fields take a getter so they can be cleared:
-  /// `entry.copyWith(rating: () => null)` removes the rating.
   WatchEntry copyWith({
     String? id,
     int? showId,

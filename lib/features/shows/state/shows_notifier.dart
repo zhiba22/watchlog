@@ -6,10 +6,7 @@ import 'package:watchlog/core/state/load_status.dart';
 import 'package:watchlog/features/shows/data/shows_repository.dart';
 import 'package:watchlog/features/shows/models/show.dart';
 
-/// State of the shows list: browsing pages of the catalogue or searching it.
-///
-/// It owns loading / error / items (R17), takes its repository through the
-/// constructor and knows nothing about widgets, navigation or SnackBars.
+
 class ShowsNotifier extends ChangeNotifier {
   ShowsNotifier(
     this._repository, {
@@ -30,8 +27,7 @@ class ShowsNotifier extends ChangeNotifier {
   String _query = '';
   int _page = 0;
 
-  /// Every `load` takes a ticket. A late answer whose ticket is no longer the
-  /// current one is ignored, so an old search cannot overwrite a newer one.
+
   int _ticket = 0;
   bool _disposed = false;
   Timer? _debounce;
@@ -41,18 +37,14 @@ class ShowsNotifier extends ChangeNotifier {
   ApiException? get error => _error;
   ApiException? get loadMoreError => _loadMoreError;
 
-  /// True when the list on screen is the cached one: show the stale banner.
   bool get fromCache => _fromCache;
   DateTime? get cachedAt => _cachedAt;
   bool get hasMore => _hasMore;
   bool get isLoadingMore => _loadingMore;
   String get query => _query;
 
-  /// The "empty" state: loaded, but nothing to show.
   bool get isEmpty => _status == LoadStatus.loaded && _shows.isEmpty;
 
-  /// Loads the first page (or the search results). With [refresh] the old list
-  /// stays visible until the answer arrives, as pull-to-refresh expects.
   Future<void> load({bool refresh = false}) async {
     final ticket = ++_ticket;
     _loadingMore = false;
@@ -84,7 +76,6 @@ class ShowsNotifier extends ChangeNotifier {
 
   Future<void> retry() => load();
 
-  /// Appends the next page of the catalogue (infinite scroll).
   Future<void> loadMore() async {
     if (_loadingMore || !_hasMore || _status != LoadStatus.loaded) return;
     final ticket = _ticket;
@@ -105,7 +96,6 @@ class ShowsNotifier extends ChangeNotifier {
     _notify();
   }
 
-  /// Search as you type: waits until the user stops typing, then searches.
   void onQueryChanged(String text) {
     _debounce?.cancel();
     final trimmed = text.trim();
@@ -115,7 +105,6 @@ class ShowsNotifier extends ChangeNotifier {
     });
   }
 
-  /// Searches now (keyboard "Done"). An empty text goes back to browsing.
   Future<void> setQuery(String text) {
     _debounce?.cancel();
     _query = text.trim();
@@ -124,8 +113,6 @@ class ShowsNotifier extends ChangeNotifier {
 
   bool _isStale(int ticket) => _disposed || ticket != _ticket;
 
-  /// Never notifies after dispose: leaving the screen during a request keeps
-  /// the console clean (R12).
   void _notify() {
     if (!_disposed) notifyListeners();
   }

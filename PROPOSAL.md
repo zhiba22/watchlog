@@ -13,6 +13,7 @@ A student who watches several TV series at once keeps one list of what they plan
 | `shows` | Catalogue from the public API: paged browsing, search-as-you-type, show detail |
 | `watchlist` | The user's own collection, full CRUD: add from a show, edit progress, rate, delete |
 | `account` | Login / token, settings (dark mode, default status filter), profile photo, sign out |
+| `stats` | Statistics of the watchlist: counts per status, episodes watched, average rating, top rated show |
 
 ## 3. Screens
 
@@ -24,6 +25,7 @@ A student who watches several TV series at once keeps one list of what they plan
 6. **Entry form** — create and edit in one screen: status dropdown, date picker, episodes watched, rating, review; `PopScope` on a dirty form
 7. **Settings / profile** — dark mode, default filter, profile photo with the permission flow, sign out
 8. **About** — version, build mode, environment, host
+9. **Stats** - 
 
 First launch: an empty watchlist shows a sentence and an action ("Find your first show").
 

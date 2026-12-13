@@ -6,7 +6,6 @@ import 'package:watchlog/features/shows/data/shows_page.dart';
 import 'package:watchlog/features/shows/data/shows_repository.dart';
 import 'package:watchlog/features/shows/models/show.dart';
 
-/// [ShowsRepository] over the TVMaze API.
 class HttpShowsRepository implements ShowsRepository {
   HttpShowsRepository(this._api, this._cache);
 
@@ -21,11 +20,9 @@ class HttpShowsRepository implements ShowsRepository {
       if (page == 0) await _cache.write(shows);
       return ShowsPage(shows: shows, hasMore: shows.isNotEmpty);
     } on NotFoundException {
-      // TVMaze answers 404 for a page past the end of the catalogue.
       if (page > 0) return const ShowsPage(shows: []);
       rethrow;
     } on NoConnectionException {
-      // Only the first page is cached: serving it for page 2 would be a lie.
       if (page > 0) rethrow;
       final cached = await _cache.read();
       if (cached == null) rethrow;
@@ -45,7 +42,6 @@ class HttpShowsRepository implements ShowsRepository {
     try {
       final shows = <Show>[];
       for (final item in Json.asList(raw, 'search results')) {
-        // Every search hit is {"score": 0.9, "show": {...}}.
         final hit = Json.asMap(item, 'search result');
         shows.add(Show.fromJson(Json.asMap(hit['show'], 'search result show')));
       }

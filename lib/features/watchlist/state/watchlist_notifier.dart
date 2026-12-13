@@ -6,11 +6,6 @@ import 'package:watchlog/features/watchlist/models/watch_entry.dart';
 import 'package:watchlog/features/watchlist/models/watch_status.dart';
 import 'package:watchlog/features/watchlist/state/action_outcome.dart';
 
-/// State of the user's watchlist: the list, a status filter, and the
-/// create / update / delete actions.
-///
-/// After every action the list shows the server's answer, not a local guess
-/// (R23). While an action is in flight a second one is ignored (R26).
 class WatchlistNotifier extends ChangeNotifier {
   WatchlistNotifier(this._repository);
 
@@ -27,20 +22,16 @@ class WatchlistNotifier extends ChangeNotifier {
 
   LoadStatus get status => _status;
 
-  /// All entries, in the order the server sent them.
   List<WatchEntry> get items => _items;
   ApiException? get error => _error;
 
-  /// The error of the last create / update / delete, or null.
   ApiException? get actionError => _actionError;
   WatchStatus? get filter => _filter;
 
-  /// True while a create / update / delete is in flight: disable the button.
   bool get busy => _busy;
   int get count => _items.length;
   bool get isEmpty => _status == LoadStatus.loaded && _items.isEmpty;
 
-  /// The entries that match the filter. A new list; [items] is not changed.
   List<WatchEntry> get visibleItems {
     final current = _filter;
     if (current == null) return _items;
@@ -50,7 +41,6 @@ class WatchlistNotifier extends ChangeNotifier {
     ];
   }
 
-  /// True when this show is already on the watchlist.
   bool contains(int showId) => _items.any((entry) => entry.showId == showId);
 
   void setFilter(WatchStatus? value) {
@@ -81,7 +71,6 @@ class WatchlistNotifier extends ChangeNotifier {
 
   Future<void> retry() => load();
 
-  /// A show can be on the watchlist only once.
   Future<ActionOutcome> add(WatchEntry entry) async {
     if (_busy) return ActionOutcome.busy;
     if (contains(entry.showId)) return ActionOutcome.duplicate;

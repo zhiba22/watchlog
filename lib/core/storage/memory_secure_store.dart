@@ -1,7 +1,5 @@
 import 'package:watchlog/core/storage/secure_store.dart';
 
-/// [SecureStore] that keeps the token in memory. Used by the fakes
-/// (`USE_FAKES=true`) and by tests.
 class MemorySecureStore implements SecureStore {
   MemorySecureStore([String? token]) : _token = token;
 

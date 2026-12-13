@@ -2,9 +2,6 @@ import 'package:watchlog/core/api/api_exception.dart';
 import 'package:watchlog/core/storage/secure_store.dart';
 import 'package:watchlog/features/account/data/auth_repository.dart';
 
-/// [AuthRepository] for `USE_FAKES=true` and for tests.
-/// The only valid login is `demo` / `demo1234`. Set [failure] to make
-/// `signIn` throw it.
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository(this._store);
 
